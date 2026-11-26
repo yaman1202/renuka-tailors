@@ -1,18 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { loadEnv } from 'vite'
 
-const env = loadEnv('production', process.cwd(), 'VITE_')
-const configuredSiteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL)?.trim()
-if (!configuredSiteUrl) {
-  console.warn('VITE_SITE_URL is unset; sitemap.xml was not generated. Set it to the public website origin before deployment.')
-  process.exit(0)
-}
-const parsedSiteUrl = new URL(configuredSiteUrl)
-if (!['http:', 'https:'].includes(parsedSiteUrl.protocol) || parsedSiteUrl.pathname !== '/' || parsedSiteUrl.search || parsedSiteUrl.hash) {
-  throw new Error('VITE_SITE_URL must be an absolute HTTP(S) origin without a path, query, or fragment.')
-}
-const siteUrl = parsedSiteUrl.origin
+const siteUrl = 'https://www.renukatailors.in'
 
+// Keep this list aligned with the explicit public routes in src/App.tsx.
+// /gallery is intentionally omitted because it redirects to /collections.
 const routes = [
   '/', '/about', '/services', '/services/womens-wear', '/services/professional-tailoring',
   '/services/salwar-suits', '/services/saree-blouses', '/services/embroidery', '/services/fashion-design',
@@ -24,8 +15,30 @@ const routes = [
   '/blog/choosing-embroidery-details', '/blog/use-a-style-reference-well',
   '/appointment', '/contact', '/location', '/privacy', '/terms',
 ]
-const urls = routes.map(route => `  <url><loc>${siteUrl}${route}</loc></url>`).join('\n')
+
+if (new Set(routes).size !== routes.length) {
+  throw new Error('Sitemap route list contains duplicate paths.')
+}
+
+const escapeXml = (value) => value
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+  .replaceAll("'", '&apos;')
+
+const urls = routes.map((route) => {
+  if (!route.startsWith('/') || route.includes('?') || route.includes('#')) {
+    throw new Error(`Invalid sitemap route: ${route}`)
+  }
+  const url = new URL(route, siteUrl)
+  if (url.origin !== siteUrl || url.pathname !== route) {
+    throw new Error(`Sitemap route is not a canonical same-origin path: ${route}`)
+  }
+  return `  <url><loc>${escapeXml(url.href)}</loc></url>`
+}).join('\n')
+
 await mkdir('dist', { recursive: true })
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
-await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`)
+await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
 console.log(`Generated sitemap.xml with ${routes.length} URLs.`)
