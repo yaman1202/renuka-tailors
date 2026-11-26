@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` runs TypeScript checks, creates the production site, and generates a sitemap. Set `VITE_SITE_URL` to the public website origin before deployment.
+`npm run build` runs TypeScript checks, creates the production site, generates route-specific HTML metadata, and writes the sitemap and robots file. Canonical URLs and sitemap entries use `https://www.renukatailors.in`.
 
 ## Website structure
 
@@ -26,8 +26,8 @@ The workspace has no product inventory, customer review feed, or appointment bac
 
 ## Before deployment
 
-Set `VITE_SITE_URL` to the real domain. Confirm the displayed phone numbers and WhatsApp availability. Replace the visual-reference photos with approved Renuka Tailors photos when available. Review the privacy and terms text before publishing.
+Confirm the displayed phone numbers and WhatsApp availability. Replace the visual-reference photos with approved Renuka Tailors photos when available. Review the privacy and terms text before publishing.
 
 ## Vercel routing and 404 responses
 
-`vercel.json` rewrites only supported React Router URLs to `index.html`, so valid nested pages continue to work on direct access and refresh. Unknown paths fall through to `public/404.html`, which Vercel serves with HTTP 404 and `noindex, nofollow`; the React wildcard route keeps the branded fallback for client-side navigation. When adding, removing, or renaming an application route, update the exact route rewrites in `vercel.json` as well as the sitemap route list in `scripts/generate-sitemap.mjs`.
+`npm run build` writes a route-specific HTML head under `dist/__seo/` for each sitemap page. `vercel.json` rewrites each supported URL to its matching file, preserving the React app while returning the correct title, description, canonical, and social metadata in the initial response. `/gallery` permanently redirects to `/collections`. Unknown paths fall through to `public/404.html`, which Vercel serves with HTTP 404 and `noindex, nofollow`; the React wildcard route keeps the branded fallback for client-side navigation. When adding, removing, or renaming a public route, update `src/data/seoPages.json` and its exact rewrite in `vercel.json`.
