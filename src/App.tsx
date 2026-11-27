@@ -320,7 +320,7 @@ function FactsStrip() {
 function AboutSection() {
   return <section className="about-section home-boutique-preview" id="about">
     <figure className="boutique-photo home-boutique-photo"><img src="/images/renuka-tailors-store.jpg" alt="Renuka Tailors storefront with illuminated signage and shop entrance" loading="lazy" /><figcaption>Our Boutique · Sadar Bazar, Meerut</figcaption></figure>
-    <div className="about-copy"><p className="eyebrow">ABOUT RENUKA TAILORS</p><h2>A Place Where Every Stitch Tells a Story.</h2><p>At Renuka Tailors, we bring your fashion ideas to life through personalised women's tailoring, creativity and attention to detail. Every outfit is crafted with care to make you feel special.</p><Link className="button button-primary boutique-story-link" to="/about">Discover Our Story <ArrowRight size={15} /></Link></div>
+    <div className="about-copy"><p className="eyebrow">ABOUT RENUKA TAILORS</p><h2>A Place Where Every Stitch Tells a Story.</h2><p>Renuka Tailors is a ladies tailor in Meerut. We bring your fashion ideas to life through personalised tailoring, creativity and attention to detail. Every outfit is crafted with care to make you feel special.</p><Link className="button button-primary boutique-story-link" to="/about">Discover Our Story <ArrowRight size={15} /></Link></div>
   </section>
 }
 
