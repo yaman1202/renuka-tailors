@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Award, Clock3, MapPin, Menu, Phone, Scissors, Sparkles, Users, X } from 'lucide-react'
+import { ArrowRight, Award, Clock3, MapPin, Menu, MessageCircle, Phone, Scissors, Sparkles, Users, X } from 'lucide-react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { business } from './data/business'
 import { craftPhotos, featuredPhoto, heroPhoto, servicePhotos } from './data/photos'
@@ -377,7 +377,7 @@ function ReviewsSection() {
 }
 
 function ContactStrip() {
-  return <section className="contact-strip"><div><p className="eyebrow">VISIT RENUKA TAILORS</p><h2>Good work starts<br />with a conversation.</h2><p>{business.address.value}</p></div><div className="contact-actions"><a href={`tel:+91${business.phone.value}`}><Phone size={16} /> +91 99271 44263</a><a href={`tel:+91${business.secondPhone.value}`}><Phone size={16} /> +91 79065 01679</a><a className="button button-light" href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Get directions</a><Link className="contact-wa" to="/appointment">Book an appointment <ArrowRight size={15} /></Link></div></section>
+  return <section className="contact-strip"><div><p className="eyebrow">VISIT RENUKA TAILORS</p><h2>Good work starts<br />with a conversation.</h2><p>{business.address.value}</p></div><div className="contact-actions"><a href={`tel:+91${business.phone.value}`}><Phone size={16} /> +91 99271 44263</a><a href={`https://wa.me/91${business.secondPhone.value}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp +91 79065 01679</a><a className="button button-light" href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Get directions</a><Link className="contact-wa" to="/appointment">Book an appointment <ArrowRight size={15} /></Link></div></section>
 }
 
 function HomePage() {
@@ -385,7 +385,7 @@ function HomePage() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="footer-brand"><Brand /><p>Women’s wear and professional tailoring in Meerut, established in 1998.</p></div><div className="footer-column"><strong>Explore</strong><nav aria-label="Footer navigation"><Link to="/about">About us</Link><Link to="/services">Our services</Link><Link to="/collections">Collections</Link><Link to="/blog">Journal</Link><Link to="/faq">FAQ</Link><Link to="/testimonials">Google reviews</Link><Link to="/contact">Contact</Link></nav></div><div className="footer-column footer-contact"><strong>Find the shop</strong><p>{business.address.value}</p><a href={`tel:+91${business.phone.value}`}>+91 99271 44263</a><a href={`tel:+91${business.secondPhone.value}`}>+91 79065 01679</a><a href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer">Google Maps directions <ArrowRight size={13} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Renuka Tailors, Meerut</span><span><Users size={14} /> Founded by Vijay Gautam</span><nav><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav></div></footer>
+  return <footer className="site-footer"><div className="footer-brand"><Brand /><p>Women’s wear and professional tailoring in Meerut, established in 1998.</p></div><div className="footer-column"><strong>Explore</strong><nav aria-label="Footer navigation"><Link to="/about">About us</Link><Link to="/services">Our services</Link><Link to="/collections">Collections</Link><Link to="/blog">Journal</Link><Link to="/faq">FAQ</Link><Link to="/testimonials">Google reviews</Link><Link to="/contact">Contact</Link></nav></div><div className="footer-column footer-contact"><strong>Find the shop</strong><p>{business.address.value}</p><a href={`tel:+91${business.phone.value}`}>+91 99271 44263</a><a href={`https://wa.me/91${business.secondPhone.value}`} target="_blank" rel="noopener noreferrer">WhatsApp +91 79065 01679</a><a href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer">Google Maps directions <ArrowRight size={13} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Renuka Tailors, Meerut</span><span><Users size={14} /> Founded by Vijay Gautam</span><nav><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav></div></footer>
 }
 
 function RouteEffects() {

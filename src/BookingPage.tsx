@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { business } from './data/business'
 
@@ -49,6 +49,6 @@ export function BookingPage() {
       {error && <p className="form-message" role="alert">{error}</p>}
       {whatsappLink && <div className="form-message" role="status"><p>Your request is ready. Review the message and tap Send in WhatsApp to contact the shop.</p><a className="text-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">Open WhatsApp draft <ArrowRight size={15} /></a></div>}
     </form>
-    <aside className="booking-aside"><p className="eyebrow">A VISIT TO THE SHOP</p><h2>We’ll take it from there.</h2><p>Appointment availability and your request can be confirmed directly with the team.</p><a href={`tel:+91${business.phone.value}`}><Phone size={16} /> +91 99271 44263</a><a href={`tel:+91${business.secondPhone.value}`}><Phone size={16} /> +91 79065 01679</a><a href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer"><MapPin size={16} /> Directions to the shop</a><p className="aside-address">{business.address.value}</p><Link className="text-link" to="/services">Browse services <ArrowRight size={15} /></Link></aside></section>
+    <aside className="booking-aside"><p className="eyebrow">A VISIT TO THE SHOP</p><h2>We’ll take it from there.</h2><p>Appointment availability and your request can be confirmed directly with the team.</p><a href={`tel:+91${business.phone.value}`}><Phone size={16} /> +91 99271 44263</a><a href={`https://wa.me/91${business.secondPhone.value}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp +91 79065 01679</a><a href={business.directionsUrl.value} target="_blank" rel="noopener noreferrer"><MapPin size={16} /> Directions to the shop</a><p className="aside-address">{business.address.value}</p><Link className="text-link" to="/services">Browse services <ArrowRight size={15} /></Link></aside></section>
   </main>
 }
